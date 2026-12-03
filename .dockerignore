@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+servidor-whatsapp/node_modules
+servidor-whatsapp/.wwebjs_auth
+servidor-whatsapp/.wwebjs_cache
+servidor-whatsapp/dados/
+TCC
+.wwebjs_auth
+.wwebjs_cache

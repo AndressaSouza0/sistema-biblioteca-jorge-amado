@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Raleway:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>        :root {
+            --primary:       #1a73e8;
+            --primary-dark:  #1557b0;
+            --primary-light: #e8f0fe;
+            --night-1:       #0d1b3e;
+            --night-3:       #1e3a8a;
+            --text-dark:     #1d1d1f;
+            --text-gray:     #5f6368;
+            --border:        #e0e4e9;
+            --white:         #ffffff;
+            --success:       #0ca678;
+            --danger:        #e53e3e;
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            font-family: "Open Sans", Arial, sans-serif;
+            background: linear-gradient(155deg, var(--night-1) 0%, var(--night-3) 100%);
+            display: flex; align-items: center; justify-content: center;
+            padding: 24px;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 36px 32px;
+            width: 100%; max-width: 440px;
+            box-shadow: 0 28px 70px rgba(0,0,0,.38);
+            animation: entrar .5s cubic-bezier(.22,1,.36,1) both;
+        }
+        @keyframes entrar {
+            from { opacity: 0; transform: translateY(24px) scale(.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .logo-topo {
+            text-align: center;
+            margin-bottom: 28px;
+            font-size: 0.72rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+        }
+        .estado { display: none; text-align: center; }
+        .estado.visivel { display: block; }
+        .card-icone {
+            width: 64px; height: 64px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .card-icone.azul    { background: var(--primary-light); }
+        .card-icone.verde   { background: #f0fdf4; }
+        .card-icone.vermelho { background: #fff0f0; }
+        .card-icone.azul i    { font-size: 1.8rem; color: var(--primary); }
+        .card-icone.verde i   { font-size: 1.8rem; color: #16a34a; }
+        .card-icone.vermelho i { font-size: 1.8rem; color: var(--danger); }
+        .spinner-icone {
+            width: 28px; height: 28px;
+            border: 3px solid rgba(26,115,232,.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: girar .7s linear infinite;
+        }
+        @keyframes girar { to { transform: rotate(360deg); } }
+        h2 {
+            font-family: "Raleway", sans-serif;
+            font-size: 1.4rem; font-weight: 800;
+            color: var(--text-dark); margin-bottom: 8px;
+        }
+        .estado > p {
+            font-size: 0.84rem; color: var(--text-gray);
+            line-height: 1.6; margin-bottom: 24px;
+        }
+        .email-destaque {
+            display: inline; font-weight: 700;
+            color: var(--primary); word-break: break-all;
+        }
+
+        .campo { position: relative; margin-bottom: 18px; text-align: left; }
+        .campo input {
+            width: 100%; height: 54px;
+            padding: 18px 44px 6px 44px;
+            border: 2px solid var(--border); border-radius: 10px;
+            font-size: 0.93rem; font-family: "Open Sans", sans-serif;
+            color: var(--text-dark); background: var(--white);
+            transition: border-color .22s, box-shadow .22s; outline: none;
+        }
+        .campo input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26,115,232,.12);
+        }
+        .campo label {
+            position: absolute; left: 42px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.88rem; color: var(--text-gray);
+            pointer-events: none;
+            transition: top .2s, transform .2s, font-size .2s, color .2s;
+        }
+        .campo input:focus ~ label,
+        .campo input:not(:placeholder-shown) ~ label {
+            top: 9px; transform: none;
+            font-size: 0.68rem; color: var(--primary);
+            font-weight: 700; letter-spacing: .2px;
+        }
+        .campo-icone {
+            position: absolute; left: 13px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.05rem; color: var(--text-gray);
+            pointer-events: none; transition: color .22s;
+        }
+        .campo input:focus ~ .campo-icone,
+        .campo input:not(:placeholder-shown) ~ .campo-icone { color: var(--primary); }
+        .btn-olho {
+            position: absolute; right: 11px; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none; color: var(--text-gray);
+            cursor: pointer; padding: 6px; font-size: 1rem;
+            border-radius: 6px; transition: color .2s;
+        }
+        .btn-olho:hover { color: var(--primary); }
+        .campo:has(.btn-olho) input { padding-right: 44px; }
+
+        .forca-senha { display: none; margin-top: -12px; margin-bottom: 14px; padding: 0 2px; }
+        .forca-senha.visivel { display: block; }
+        .barras-forca { display: flex; gap: 5px; margin-bottom: 5px; }
+        .barra-forca { flex: 1; height: 4px; border-radius: 3px; background: var(--border); transition: background .35s; }
+        .texto-forca { font-size: 0.73rem; font-weight: 600; }
+
+        .btn-submit {
+            width: 100%; height: 50px;
+            background: var(--primary); color: #fff;
+            border: none; border-radius: 10px;
+            font-size: 0.97rem; font-weight: 700;
+            font-family: "Open Sans", sans-serif;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: background .25s, transform .18s, box-shadow .25s;
+            margin-bottom: 14px;
+        }
+        .btn-submit:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26,115,232,.38);
+        }
+        .btn-submit:disabled { opacity: .7; cursor: not-allowed; }
+
+        .alerta {
+            font-size: 0.84rem; border-radius: 8px;
+            padding: 0; max-height: 0; overflow: hidden;
+            text-align: center;
+            transition: max-height .3s, padding .3s;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .alerta.erro    { max-height: 50px; padding: 10px 14px; color: var(--danger);  background: #fef0f0; border: 1px solid rgba(229,62,62,.2); }
+        .alerta.sucesso { max-height: 50px; padding: 10px 14px; color: var(--success); background: #e6f9f3; border: 1px solid rgba(12,166,120,.25); }
+        .chacoalhar { animation: chacoalhar .4s ease; }
+        @keyframes chacoalhar {
+            0%,100% { transform: translateX(0); }
+            20%     { transform: translateX(-7px); }
+            40%     { transform: translateX(7px); }
+            60%     { transform: translateX(-5px); }
+            80%     { transform: translateX(5px); }
+        }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-top: 20px; font-size: 0.84rem; font-weight: 600;
+            color: var(--primary); text-decoration: none;
+        }
+        .back-link:hover { text-decoration: underline; }
+
+        .etapas { display: flex; justify-content: center; gap: 8px; margin-bottom: 22px; }
+        .etapa {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.74rem; font-weight: 700; color: var(--text-gray);
+        }
+        .etapa span {
+            width: 22px; height: 22px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--border); color: var(--text-gray); font-size: 0.72rem;
+        }
+        .etapa.atual span { background: var(--primary); color: #fff; }
+        .etapa.feita span { background: var(--success); color: #fff; }
+        .etapa-linha { width: 28px; height: 2px; background: var(--border); align-self: center; }
+        @media (max-width: 480px) {
+            .card { padding: 32px 22px 24px; border-radius: 14px; }
+        }
+</style>
+    <script>(function(){if(localStorage.getItem('tema-preferido')==='noturno')document.documentElement.classList.add('modo-noturno');})();
+</script>
+</head>
+<body>
+    <div class="card">
+        <p class="logo-topo">Biblioteca Jorge Amado</p>
+
+        <div class="etapas" id="etapas" hidden>
+            <div class="etapa" id="etapa-1"><span>1</span> Confirmar e-mail</div>
+            <div class="etapa-linha"></div>
+            <div class="etapa" id="etapa-2"><span>2</span> Nova senha</div>
+        </div>
+
+        <div class="estado visivel" id="estado-validando">
+            <div class="card-icone azul">
+                <div class="spinner-icone"></div>
+            </div>
+            <h2>Verificando link…</h2>
+            <p>Aguarde enquanto validamos seu link.</p>
+        </div>
+
+        <div class="estado" id="estado-email">
+            <div class="card-icone azul">
+                <i class="bi bi-envelope-check-fill"></i>
+            </div>
+            <h2>Confirme seu e-mail</h2>
+            <p>Por segurança, digite o e-mail em que você recebeu este link.</p>
+
+            <form onsubmit="confirmarEmail(event)" style="text-align:left">
+                <div class="campo">
+                    <input type="email" id="email-confirmacao" required placeholder=" " autocomplete="email">
+                    <label for="email-confirmacao">Seu e-mail</label>
+                    <i class="bi bi-envelope campo-icone"></i>
+                </div>
+                <button type="submit" class="btn-submit" id="btn-confirmar">
+                    <span class="btn-texto">Confirmar e-mail</span>
+                    <i class="bi bi-arrow-right-circle-fill btn-icone"></i>
+                </button>
+                <div class="alerta" id="alerta-email"></div>
+            </form>
+        </div>
+
+        <div class="estado" id="estado-formulario">
+            <div class="card-icone azul">
+                <i class="bi bi-shield-lock-fill"></i>
+            </div>
+            <h2 id="titulo-formulario">Nova Senha</h2>
+            <p>Olá, <span class="email-destaque" id="nome-reset"></span>! <span id="texto-formulario">Crie sua nova senha.</span></p>
+
+            <form onsubmit="redefinirSenha(event)" style="text-align:left">
+                <div class="campo">
+                    <input type="password" id="nova-senha" required placeholder=" "
+                           autocomplete="new-password" oninput="verificarForca(this.value)">
+                    <label for="nova-senha">Nova senha</label>
+                    <i class="bi bi-shield-lock campo-icone"></i>
+                    <button type="button" class="btn-olho" onclick="verSenha('nova-senha', this)" tabindex="-1">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <div class="forca-senha" id="forca-senha">
+                    <div class="barras-forca">
+                        <div class="barra-forca" id="b1"></div>
+                        <div class="barra-forca" id="b2"></div>
+                        <div class="barra-forca" id="b3"></div>
+                        <div class="barra-forca" id="b4"></div>
+                    </div>
+                    <span class="texto-forca" id="texto-forca"></span>
+                </div>
+                <div class="campo">
+                    <input type="password" id="confirmar-senha" required placeholder=" " autocomplete="new-password">
+                    <label for="confirmar-senha">Confirmar nova senha</label>
+                    <i class="bi bi-shield-check campo-icone"></i>
+                    <button type="button" class="btn-olho" onclick="verSenha('confirmar-senha', this)" tabindex="-1">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn-submit" id="btn-redefinir">
+                    <span class="btn-texto">Salvar nova senha</span>
+                    <i class="bi bi-check-circle-fill btn-icone"></i>
+                </button>
+                <div class="alerta" id="alerta-reset"></div>
+            </form>
+        </div>
+
+        <div class="estado" id="estado-erro">
+            <div class="card-icone vermelho">
+                <i class="bi bi-x-circle-fill"></i>
+            </div>
+            <h2>Link inválido</h2>
+            <p id="msg-erro">Este link é inválido ou já expirou.</p>
+            <a href="login.html" class="back-link">
+                <i class="bi bi-arrow-left"></i> Voltar ao login
+            </a>
+        </div>
+
+        <div class="estado" id="estado-sucesso">
+            <div class="card-icone verde">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <h2 id="titulo-sucesso">Senha redefinida!</h2>
+            <p><span id="texto-sucesso">Sua senha foi atualizada com sucesso.</span><br>Redirecionando para o login em instantes…</p>
+        </div>
+    </div>
+
+    <script src="../compartilhado/supabase.js"></script>
+    <script src="confirmar-email.js"></script>
+</body>
+</html>

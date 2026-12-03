@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/Fronted sistema/dashboard/dashboard.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/visual.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+    <script>(function(){try{var a=JSON.parse(sessionStorage.getItem('admin')||'{}');var c=(a.cargo||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()]/g,'').trim();if(c)document.documentElement.dataset.cargo=c;}catch(e){}})();
+</script>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <button class="sidebar-toggle-corner" onclick="toggleSidebar()" title="Minimizar menu">
+            <i class="bi bi-chevron-left" id="menu-icon"></i>
+        </button>
+
+        <nav>
+            <span class="nav-secao">Menu</span>
+            <a href="/Fronted sistema/dashboard/dashboard.html" class="active"><i class="bi bi-grid"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="/Fronted sistema/cadastro de livro/cadastro.html"><i class="bi bi-book"></i> <span class="nav-text">Livros</span></a>
+            <a href="/Fronted sistema/cadastro de doações/doações.html"><i class="bi bi-heart"></i> <span class="nav-text">Doações</span></a>
+            <a href="/Fronted sistema/cadastro de alunos/alunos.html"><i class="bi bi-person"></i> <span class="nav-text">Alunos</span></a>
+            <a href="/Fronted sistema/Empréstimo/emprestimo.html" data-permissao="emprestimo"><i class="bi bi-arrow-left-right"></i> <span class="nav-text">Empréstimo</span></a>
+            <a href="/Fronted sistema/chatbot/chatbot.html" data-permissao="whatsapp"><i class="bi bi-whatsapp"></i> <span class="nav-text">WhatsApp</span></a>
+            <a href="/Fronted sistema/historico/historico.html" data-permissao="historico"><i class="bi bi-clock-history"></i> <span class="nav-text">Histórico</span></a>
+            <a href="/Fronted sistema/usuarios/usuarios.html" data-permissao="cadastrar_usuarios"><i class="bi bi-people"></i> <span class="nav-text">Usuários</span></a>
+            <a href="/Fronted sistema/totem/totem.html" target="_blank" rel="noopener" class="nav-totem" title="Abre o totem de autoatendimento em outra aba"><i class="bi bi-display"></i> <span class="nav-text">Totem</span></a>
+        </nav>
+
+        <div class="sidebar-base">
+            <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                <i class="bi bi-moon-fill" id="iconeTema"></i>
+                <span class="nav-text">Modo Noturno</span>
+            </button>
+
+            <div class="controle-fonte" title="Tamanho do texto">
+                <span class="a-menor" aria-hidden="true">A</span>
+                <input type="range" id="sliderFonte" class="slider-fonte"
+                       min="90" max="130" step="5" value="100"
+                       aria-label="Tamanho do texto"
+                       oninput="setEscalaFonte(this.value)">
+                <span class="a-maior" aria-hidden="true">A</span>
+                <output id="valorFonte" for="sliderFonte">100%</output>
+            </div>
+
+            <button class="usuario-sidebar" id="usuarioSidebar" onclick="abrirModalSair()" title="Sair da conta">
+                <span class="avatar-usuario" id="sidebarInicial">?</span>
+                <span class="info-usuario">
+                    <span class="nome-usuario" id="sidebarNome">—</span>
+                    <span class="cargo-usuario" id="sidebarCargo"></span>
+                </span>
+                <i class="bi bi-box-arrow-right icone-sair"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <div class="barra-topo">
+            <button class="btn-mobile-menu" onclick="toggleMobileSidebar()" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+            <span class="data-topo"><i class="bi bi-calendar3"></i> <span id="dataAtual"></span></span>
+        </div>
+
+        <section class="boas-vindas">
+            <div class="boas-vindas-texto">
+                <span class="sobretitulo">Visão geral da biblioteca</span>
+                <h1 id="saudacao">Bom dia!</h1>
+                <p>Veja como está o acervo hoje e o que precisa da sua atenção.</p>
+                <button class="btn-relatorio" id="btnGerarRelatorio" onclick="gerarRelatorio()" data-permissao="relatorio" title="Indicadores, acervo, empréstimos e doações num PDF pronto para imprimir">
+                    <i class="bi bi-file-earmark-arrow-down"></i>
+                    <span class="btn-texto">Gerar Relatório PDF</span>
+                </button>
+            </div>
+
+            <svg class="ilustracao" viewBox="0 0 560 240" aria-hidden="true">
+                <ellipse cx="280" cy="222" rx="250" ry="12" fill="rgba(4,16,45,.3)"/>
+                <g class="peca p1"><rect x="40" y="92" width="30" height="128" rx="4" fill="#8ab4f8"/><rect x="48" y="112" width="14" height="3" rx="1.5" fill="#2f5fb3" opacity=".55"/></g>
+                <g class="peca p2"><rect x="74" y="58" width="36" height="162" rx="4" fill="#f5c84c"/><rect x="83" y="80" width="18" height="3" rx="1.5" fill="#8a6412" opacity=".5"/><rect x="83" y="87" width="18" height="3" rx="1.5" fill="#8a6412" opacity=".5"/></g>
+                <g class="peca p3"><rect x="114" y="104" width="26" height="116" rx="4" fill="#f29e7d"/></g>
+                <g class="peca p4"><rect x="144" y="74" width="32" height="146" rx="4" fill="#eef2fb"/><rect x="152" y="94" width="16" height="3" rx="1.5" fill="#5b7fc0" opacity=".6"/></g>
+                <g class="peca p5">
+                    <path d="M196 214 L196 108 Q240 92 286 112 L286 222 Q240 202 196 214 Z" fill="#5b8def"/>
+                    <path d="M376 214 L376 108 Q332 92 286 112 L286 222 Q332 202 376 214 Z" fill="#4a7ad8"/>
+                    <path d="M202 206 L202 104 Q244 88 286 108 L286 214 Q244 196 202 206 Z" fill="#fbf8ef"/>
+                    <path d="M370 206 L370 104 Q328 88 286 108 L286 214 Q328 196 370 206 Z" fill="#f3efe2"/>
+                    <g stroke="#9db7e6" stroke-width="3" stroke-linecap="round" fill="none">
+                        <path d="M218 128 Q246 120 272 132"/><path d="M218 146 Q246 138 272 150"/><path d="M218 164 Q246 156 272 168"/>
+                        <path d="M300 132 Q326 120 354 128"/><path d="M300 150 Q326 138 354 146"/><path d="M300 168 Q326 156 354 164"/>
+                    </g>
+                </g>
+                <path class="brilho" d="M290 18 Q293 40 314 44 Q293 48 290 70 Q287 48 266 44 Q287 40 290 18 Z" fill="#f5c84c"/>
+                <circle class="brilho b2" cx="338" cy="66" r="4" fill="#f5c84c"/>
+                <g class="peca p6"><rect x="400" y="84" width="32" height="138" rx="4" fill="#a8d5ba" transform="rotate(12 416 222)"/></g>
+                <g class="peca p7"><rect x="446" y="196" width="92" height="24" rx="4" fill="#f29e7d"/><rect x="452" y="172" width="80" height="24" rx="4" fill="#eef2fb"/></g>
+            </svg>
+        </section>
+
+        <section class="cards-grid">
+            <a class="stat-card" href="/Fronted sistema/cadastro de livro/cadastro.html">
+                <span class="stat-icone azul"><i class="bi bi-book"></i></span>
+                <span class="stat-label">Total de livros</span>
+                <span class="stat-value" id="totalLivros">—</span>
+                <span class="stat-link">Ver acervo <i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a class="stat-card" href="/Fronted sistema/cadastro de alunos/alunos.html">
+                <span class="stat-icone menta"><i class="bi bi-people"></i></span>
+                <span class="stat-label">Alunos cadastrados</span>
+                <span class="stat-value" id="totalAlunos">—</span>
+                <span class="stat-link">Ver alunos <i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a class="stat-card" href="/Fronted sistema/Empréstimo/emprestimo.html">
+                <span class="stat-icone dourado"><i class="bi bi-arrow-left-right"></i></span>
+                <span class="stat-label">Empréstimos ativos</span>
+                <span class="stat-value" id="emprestimosAtivos">—</span>
+                <span class="stat-link">Ver empréstimos <i class="bi bi-arrow-right"></i></span>
+            </a>
+            <a class="stat-card" href="/Fronted sistema/Empréstimo/emprestimo.html">
+                <span class="stat-icone pessego"><i class="bi bi-hourglass-split"></i></span>
+                <span class="stat-label">Em atraso</span>
+                <span class="stat-value" id="emprestimosAtrasados">—</span>
+                <span class="stat-link">Ver atrasos <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </section>
+
+        <section class="faixa-resumo">
+            <div class="resumo-item"><span>Exemplares disponíveis</span><strong id="exemplasDisponiveis">—</strong></div>
+            <div class="resumo-item"><span>Doações registradas</span><strong id="totalDoacoes">—</strong></div>
+            <div class="resumo-item"><span>Alunos bloqueados</span><strong id="alunosBloqueados">—</strong></div>
+            <div class="resumo-item"><span>Gêneros cadastrados</span><strong id="totalGeneros">—</strong></div>
+        </section>
+
+        <section class="charts-grid">
+            <article class="card">
+                <header class="card-cabecalho">
+                    <div>
+                        <h3>Empréstimos por mês</h3>
+                        <p>Atividade dos últimos 6 meses</p>
+                    </div>
+                </header>
+                <div class="chart-wrapper">
+                    <canvas id="chartEmprestimos"></canvas>
+                </div>
+            </article>
+
+            <article class="card">
+                <header class="card-cabecalho">
+                    <div>
+                        <h3>Livros por gênero</h3>
+                        <p>Como o acervo está distribuído</p>
+                    </div>
+                </header>
+                <ol id="legendaGeneros" class="lista-generos">
+                    <li class="no-data">Carregando…</li>
+                </ol>
+            </article>
+        </section>
+
+        <section class="tables-grid">
+            <article class="card">
+                <header class="card-cabecalho">
+                    <div>
+                        <h3>Empréstimos em atraso</h3>
+                        <p>Os mais antigos primeiro</p>
+                    </div>
+                    <a href="/Fronted sistema/Empréstimo/emprestimo.html" class="link-ver-mais">Ver todos</a>
+                </header>
+                <table class="mini-table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Livro</th>
+                            <th>Vencimento</th>
+                            <th class="num">Atraso</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaAtrasados">
+                        <tr><td colspan="4" class="no-data">Carregando…</td></tr>
+                    </tbody>
+                </table>
+            </article>
+
+            <article class="card">
+                <header class="card-cabecalho">
+                    <div>
+                        <h3>Últimas doações</h3>
+                        <p>Livros que chegaram recentemente</p>
+                    </div>
+                    <a href="/Fronted sistema/cadastro de doações/doações.html" class="link-ver-mais">Ver todas</a>
+                </header>
+                <table class="mini-table">
+                    <thead>
+                        <tr>
+                            <th>Doador</th>
+                            <th>Livro</th>
+                            <th>Gênero</th>
+                            <th class="num">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaDoacoes">
+                        <tr><td colspan="4" class="no-data">Carregando…</td></tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+
+    </main>
+
+    <script src="../compartilhado/supabase.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script src="/Fronted sistema/dashboard/dashboard.js"></script>
+
+    <div class="modal-overlay" id="modalSair" onclick="fecharModalSair(event)">
+        <div class="modal-card-sair" role="dialog" aria-labelledby="tituloSair">
+            <span class="modal-icone"><i class="bi bi-box-arrow-right"></i></span>
+            <h3 id="tituloSair">Sair da conta?</h3>
+            <p>Você será desconectado e voltará para a tela de login.</p>
+            <div class="modal-usuario-card">
+                <span class="avatar-usuario" id="modalInicial">?</span>
+                <span>
+                    <strong id="modalNome">—</strong>
+                    <span id="modalCargo">—</span>
+                </span>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalSair()">Cancelar</button>
+                <button class="btn-modal-sair" onclick="confirmarSaida()">Sair da conta</button>
+            </div>
+        </div>
+    </div>
+    <script src="/Fronted sistema/compartilhado/tema.js"></script>
+    <script src="/Fronted sistema/compartilhado/permissoes.js"></script>
+    <script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+    <script src="/Fronted sistema/compartilhado/layout.js"></script>
+    <script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+</body>
+</html>

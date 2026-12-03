@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/Fronted sistema/dashboard/dashboard.css">
+    <link rel="stylesheet" href="/Fronted sistema/usuarios/usuarios.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/logout-modal.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/shared.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/visual.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+    <script>(function(){try{var a=JSON.parse(sessionStorage.getItem('admin')||'{}');var c=(a.cargo||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()]/g,'').trim();if(c)document.documentElement.dataset.cargo=c;}catch(e){}})();
+</script>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <button class="sidebar-toggle-corner" onclick="toggleSidebar()" title="Minimizar menu">
+            <i class="bi bi-chevron-left" id="menu-icon"></i>
+        </button>
+
+        <nav>
+            <span class="nav-secao">Menu</span>
+            <a href="/Fronted sistema/dashboard/dashboard.html" data-permissao="dashboard"><i class="bi bi-grid"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="/Fronted sistema/cadastro de livro/cadastro.html"><i class="bi bi-book"></i> <span class="nav-text">Livros</span></a>
+            <a href="/Fronted sistema/cadastro de doações/doações.html"><i class="bi bi-heart"></i> <span class="nav-text">Doações</span></a>
+            <a href="/Fronted sistema/cadastro de alunos/alunos.html"><i class="bi bi-person"></i> <span class="nav-text">Alunos</span></a>
+            <a href="/Fronted sistema/Empréstimo/emprestimo.html" data-permissao="emprestimo"><i class="bi bi-arrow-left-right"></i> <span class="nav-text">Empréstimo</span></a>
+            <a href="/Fronted sistema/chatbot/chatbot.html" data-permissao="whatsapp"><i class="bi bi-whatsapp"></i> <span class="nav-text">WhatsApp</span></a>
+            <a href="/Fronted sistema/historico/historico.html" data-permissao="historico"><i class="bi bi-clock-history"></i> <span class="nav-text">Histórico</span></a>
+            <a href="/Fronted sistema/usuarios/usuarios.html" class="active"><i class="bi bi-people"></i> <span class="nav-text">Usuários</span></a>
+            <a href="/Fronted sistema/totem/totem.html" target="_blank" rel="noopener" class="nav-totem" title="Abre o totem de autoatendimento em outra aba"><i class="bi bi-display"></i> <span class="nav-text">Totem</span></a>
+        </nav>
+
+        <div class="sidebar-base">
+            <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                <i class="bi bi-moon-fill" id="iconeTema"></i>
+                <span class="nav-text">Modo Noturno</span>
+            </button>
+
+            <div class="controle-fonte" title="Tamanho do texto">
+                <span class="a-menor" aria-hidden="true">A</span>
+                <input type="range" id="sliderFonte" class="slider-fonte"
+                       min="90" max="130" step="5" value="100"
+                       aria-label="Tamanho do texto"
+                       oninput="setEscalaFonte(this.value)">
+                <span class="a-maior" aria-hidden="true">A</span>
+                <output id="valorFonte" for="sliderFonte">100%</output>
+            </div>
+
+            <button class="usuario-sidebar" id="usuarioSidebar" onclick="abrirModalSair()" title="Sair da conta">
+                <span class="avatar-usuario" id="sidebarInicial">?</span>
+                <span class="info-usuario">
+                    <span class="nome-usuario" id="sidebarNome">—</span>
+                    <span class="cargo-usuario" id="sidebarCargo"></span>
+                </span>
+                <i class="bi bi-box-arrow-right icone-sair"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="btn-mobile-menu" onclick="toggleMobileSidebar()"><i class="bi bi-list"></i></button>
+                <div>
+                    <h1>Gerenciar Usuários</h1>
+                    <span>Cadastre e gerencie contas de acesso ao sistema</span>
+                </div>
+            </div>
+            <div class="usuarios-header-actions">
+                <div class="header-date">
+                    <i class="bi bi-calendar3"></i>
+                    <span id="dataAtual"></span>
+                </div>
+                <button class="btn-novo-usuario" onclick="abrirModalNovoUsuario()">
+                    <i class="bi bi-person-plus-fill"></i> Novo usuário
+                </button>
+            </div>
+        </header>
+
+        <div class="usuarios-grid" id="usuariosGrid"></div>
+
+        <div id="usuariosVazio" class="usuarios-vazio" style="display:none;">
+            <div class="usuarios-vazio-icone"><i class="bi bi-people" id="usuariosVazioIcone"></i></div>
+            <strong id="usuariosVazioTitulo">Nenhum usuário cadastrado</strong>
+            <span id="usuariosVazioTexto">Ainda não há nenhum usuário cadastrado. Clique em <b>Novo usuário</b> para convidar alguém.</span>
+            <button class="btn-novo-usuario" id="usuariosVazioBotao" onclick="abrirModalNovoUsuario()">
+                <i class="bi bi-person-plus-fill"></i> Novo usuário
+            </button>
+        </div>
+    </main>
+
+    <div class="modal-usuario-overlay" id="modalUsuario" onclick="fecharModalUsuarioOverlay(event)">
+        <div class="modal-cadastro-card">
+            <h3 id="modalUsuarioTitulo">Novo Usuário</h3>
+
+            <div class="campo">
+                <input type="text" id="u-nome" required placeholder=" " autocomplete="off">
+                <label for="u-nome">Nome completo</label>
+                <i class="bi bi-person campo-icone"></i>
+            </div>
+
+            <div class="campo">
+                <input type="email" id="u-email" required placeholder=" " autocomplete="off">
+                <label for="u-email">E-mail</label>
+                <i class="bi bi-envelope campo-icone"></i>
+            </div>
+
+            <div class="campo campo-select">
+                <select id="u-cargo" required>
+                    <option value="" disabled selected></option>
+                    <option value="administrador">Administrador</option>
+                    <option value="bibliotecario">Bibliotecário(a)</option>
+                    <option value="auxiliar">Auxiliar</option>
+                </select>
+                <label for="u-cargo">Cargo</label>
+                <i class="bi bi-briefcase campo-icone"></i>
+                <i class="bi bi-chevron-down seta-select"></i>
+            </div>
+
+            <p class="aviso-convite">
+                <i class="bi bi-envelope-paper"></i>
+                <span>A pessoa recebe um convite neste e-mail para confirmar o endereço e criar a própria senha.
+                      Até lá, a conta aparece como "Convite pendente".</span>
+            </p>
+
+            <div class="modal-usuario-acoes">
+                <button class="btn-modal-cancelar-user" type="button" onclick="fecharModalUsuario()">Cancelar</button>
+                <button class="btn-modal-salvar-user" type="button" id="btnSalvarUsuario" onclick="salvarUsuario()">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span id="btnSalvarUsuarioTexto">Enviar convite</span>
+                </button>
+            </div>
+            <div class="alerta-modal" id="alertaModal"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalExcluirUsuario" onclick="fecharModalExcluir(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair"><i class="bi bi-person-x"></i></div>
+            <h3>Excluir usuário?</h3>
+            <p>Esta ação é permanente. A pessoa perde o acesso ao sistema e a conta não pode ser recuperada.</p>
+            <div class="modal-usuario-card">
+                <i class="bi bi-person-circle" style="color:#e53e3e"></i>
+                <div style="min-width:0">
+                    <strong id="excluirNome">—</strong>
+                    <span id="excluirEmail" style="text-transform:none;overflow-wrap:anywhere">—</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalExcluir()">Cancelar</button>
+                <button class="btn-modal-sair" id="btnConfirmarExcluir" onclick="confirmarExclusaoUsuario()">
+                    <i class="bi bi-trash3"></i> Excluir usuário
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalAviso" onclick="fecharAviso(event)">
+        <div class="modal-card-sair modal-aviso">
+            <div class="modal-icone-sair" id="avisoIcone"><i class="bi bi-envelope"></i></div>
+            <h3 id="avisoTitulo">—</h3>
+            <p id="avisoTexto"></p>
+            <div class="modal-usuario-card" id="avisoPessoa">
+                <i class="bi bi-person-circle"></i>
+                <div style="min-width:0">
+                    <strong id="avisoNome">—</strong>
+                    <span id="avisoEmail" style="text-transform:none;overflow-wrap:anywhere">—</span>
+                </div>
+            </div>
+            <div class="aviso-link" id="avisoLink">
+                <input type="text" id="avisoLinkTexto" readonly onclick="this.select()">
+                <button type="button" class="aviso-link-copiar" id="avisoLinkCopiar" onclick="copiarLinkAviso()">
+                    <i class="bi bi-clipboard"></i> <span>Copiar</span>
+                </button>
+            </div>
+            <div class="aviso-enviando" id="avisoEnviando">
+                <span class="aviso-spinner"></span> <span id="avisoEnviandoTexto">Enviando e-mail…</span>
+            </div>
+            <div class="modal-acoes" id="avisoAcoes">
+                <button class="btn-modal-cancelar" id="avisoCancelar" onclick="responderAviso(false)">Cancelar</button>
+                <button class="btn-modal-sair" id="avisoConfirmar" onclick="responderAviso(true)">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalSair" onclick="fecharModalSair(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair"><i class="bi bi-door-open"></i></div>
+            <h3>Sair da conta?</h3>
+            <p>Você será desconectado e redirecionado para o login.</p>
+            <div class="modal-usuario-card">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong id="modalNome">—</strong>
+                    <span id="modalCargo">—</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalSair()">Cancelar</button>
+                <button class="btn-modal-sair" onclick="confirmarSaida()">
+                    <i class="bi bi-box-arrow-right"></i> Sair da conta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../compartilhado/supabase.js"></script>
+    <script src="/Fronted sistema/usuarios/usuarios.js"></script>
+    <script src="/Fronted sistema/compartilhado/custom-select.js"></script>
+    <script src="/Fronted sistema/compartilhado/tema.js"></script>
+    <script src="/Fronted sistema/compartilhado/permissoes.js"></script>
+    <script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+    <script src="/Fronted sistema/compartilhado/layout.js"></script>
+    <script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+</body>
+</html>

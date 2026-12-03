@@ -1,0 +1,9 @@
+{
+  "name": "biblioteca-jorge-amado",
+  "private": true,
+  "description": "Site estático + funções de e-mail na Vercel (pasta api). O servidor do WhatsApp fica em servidor-whatsapp.",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.108.2"
+  }
+}

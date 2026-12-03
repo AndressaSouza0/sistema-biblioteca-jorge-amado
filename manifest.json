@@ -1,0 +1,53 @@
+{
+  "name": "Sistema Bibliotecário Jorge Amado",
+  "short_name": "Biblioteca JA",
+  "description": "Sistema de Gestão Bibliotecária — Biblioteca Jorge Amado",
+  "start_url": "/Fronted sistema/login/login.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fa",
+  "theme_color": "#143a7b",
+  "lang": "pt-BR",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "/img/brasao-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/brasao-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/img/brasao-maskable-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "url": "/Fronted sistema/dashboard/dashboard.html",
+      "icons": [{ "src": "/img/brasao-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Cadastro de Livros",
+      "short_name": "Livros",
+      "url": "/Fronted sistema/cadastro de livro/cadastro.html",
+      "icons": [{ "src": "/img/brasao-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Empréstimos",
+      "short_name": "Empréstimos",
+      "url": "/Fronted sistema/Empréstimo/emprestimo.html",
+      "icons": [{ "src": "/img/brasao-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

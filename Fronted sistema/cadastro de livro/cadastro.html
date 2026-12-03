@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+    <link rel="stylesheet" href="/Fronted sistema/cadastro de livro/cadastro.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/logout-modal.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/shared.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/visual.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+    <script>(function(){try{var a=JSON.parse(sessionStorage.getItem('admin')||'{}');var c=(a.cargo||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()]/g,'').trim();if(c)document.documentElement.dataset.cargo=c;}catch(e){}})();
+</script>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <button class="sidebar-toggle-corner" onclick="toggleSidebar()" title="Minimizar menu">
+            <i class="bi bi-chevron-left" id="menu-icon"></i>
+        </button>
+
+        <nav>
+            <span class="nav-secao">Menu</span>
+            <a href="/Fronted sistema/dashboard/dashboard.html" data-permissao="dashboard"><i class="bi bi-grid"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="/Fronted sistema/cadastro de livro/cadastro.html" class="active"><i class="bi bi-book"></i> <span class="nav-text">Livros</span></a>
+            <a href="/Fronted sistema/cadastro de doações/doações.html"><i class="bi bi-heart"></i> <span class="nav-text">Doações</span></a>
+            <a href="/Fronted sistema/cadastro de alunos/alunos.html"><i class="bi bi-person"></i> <span class="nav-text">Alunos</span></a>
+            <a href="/Fronted sistema/Empréstimo/emprestimo.html" data-permissao="emprestimo"><i class="bi bi-arrow-left-right"></i> <span class="nav-text">Empréstimo</span></a>
+            <a href="/Fronted sistema/chatbot/chatbot.html" data-permissao="whatsapp"><i class="bi bi-whatsapp"></i> <span class="nav-text">WhatsApp</span></a>
+            <a href="/Fronted sistema/historico/historico.html" data-permissao="historico"><i class="bi bi-clock-history"></i> <span class="nav-text">Histórico</span></a>
+            <a href="/Fronted sistema/usuarios/usuarios.html" data-permissao="cadastrar_usuarios"><i class="bi bi-people"></i> <span class="nav-text">Usuários</span></a>
+            <a href="/Fronted sistema/totem/totem.html" target="_blank" rel="noopener" class="nav-totem" title="Abre o totem de autoatendimento em outra aba"><i class="bi bi-display"></i> <span class="nav-text">Totem</span></a>
+        </nav>
+
+        <div class="sidebar-base">
+            <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                <i class="bi bi-moon-fill" id="iconeTema"></i>
+                <span class="nav-text">Modo Noturno</span>
+            </button>
+
+            <div class="controle-fonte" title="Tamanho do texto">
+                <span class="a-menor" aria-hidden="true">A</span>
+                <input type="range" id="sliderFonte" class="slider-fonte"
+                       min="90" max="130" step="5" value="100"
+                       aria-label="Tamanho do texto"
+                       oninput="setEscalaFonte(this.value)">
+                <span class="a-maior" aria-hidden="true">A</span>
+                <output id="valorFonte" for="sliderFonte">100%</output>
+            </div>
+
+            <button class="usuario-sidebar" id="usuarioSidebar" onclick="abrirModalSair()" title="Sair da conta">
+                <span class="avatar-usuario" id="sidebarInicial">?</span>
+                <span class="info-usuario">
+                    <span class="nome-usuario" id="sidebarNome">—</span>
+                    <span class="cargo-usuario" id="sidebarCargo"></span>
+                </span>
+                <i class="bi bi-box-arrow-right icone-sair"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="btn-mobile-menu" onclick="toggleMobileSidebar()"><i class="bi bi-list"></i></button>
+                <div>
+                    <h1>Gerenciamento de Livros</h1>
+                    <span>Cadastre e gerencie os livros da biblioteca</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="openModalGenero" class="btn-generos" data-permissao="editar_acervo">
+                    <i class="fas fa-folder-open"></i> Gerenciar Gêneros
+                </button>
+                <button id="openModal" class="btn-primary" data-permissao="editar_acervo">
+                    <i class="fas fa-plus"></i> Cadastrar Livro
+                </button>
+            </div>
+        </header>
+
+            <div class="genres-bar-container">
+                <div id="genresTabs" class="genres-tabs">
+                    <button class="tab-item active" data-genre="todos">Todos (0)</button>
+                </div>
+            </div>
+
+            <div id="area-listagem">
+    <section class="search-area">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Pesquisar por nome, autor ou gênero...">
+        </div>
+    </section>
+
+    <div class="table-container">
+        <table class="books-table">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Autor</th>
+                    <th>Gênero</th>
+                    <th>Disponível</th>
+                    <th>Etiqueta</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="bookTableBody"></tbody>
+        </table>
+        <div id="noDataMessage" class="no-data" style="display: none; text-align: center; padding: 20px; color: #666;">Nenhum livro registrado</div>
+    </div>
+</div>
+
+        <div id="deleteBookModal" class="modal-overlay" onclick="fecharDeleteLivro(event)">
+            <div class="modal-card-sair">
+                <div class="modal-icone-sair">
+                    <i class="bi bi-trash3"></i>
+                </div>
+                <h3>Excluir livro?</h3>
+                <p>Esta ação é permanente. O livro e todos os exemplares serão removidos.</p>
+                <div class="modal-usuario-card">
+                    <i class="bi bi-book-half" style="color:#e53e3e; font-size:2rem"></i>
+                    <div>
+                        <strong id="nomeLivroExcluir">—</strong>
+                        <span id="isbnLivroExcluirInfo">—</span>
+                    </div>
+                </div>
+                <div class="modal-acoes">
+                    <button class="btn-modal-cancelar" onclick="closeDeleteBookModal()">Cancelar</button>
+                    <button class="btn-modal-sair" id="confirmDeleteBookBtn">
+                        <i class="bi bi-trash3"></i> Excluir livro
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="area-cadastro" style="display: none;">
+            <div class="card-cadastro-integrado">
+                <h3>Cadastrar Novo Livro</h3>
+                <form id="formCadastroLivroCorpo">
+                    <div class="form-row">
+                        <div class="form-group">
+                        <h5>ISBN *</h5>
+                            <input type="text" id="isbn" placeholder="000-00-000-0000-0" required>
+                        </div>
+                        <div class="form-group">
+                            <h5>Nome do Livro *</h5>
+                            <input type="text" id="titulo" placeholder="Dom Casmurro" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <h5>Autor *</h5>
+                            <input type="text" id="autor" placeholder="Machado de Assis" required>
+                        </div>
+                        <div class="form-group">
+                            <h5>Edição *</h5>
+                            <input type="text" id="edicao" placeholder="1ª Edição" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <h5>Ano de Edição * (mínimo 2009)</h5>
+                            <input type="number" id="ano" min="2009" value="2024" required>
+                            <span class="helper-text" style="font-size: 0.8rem; color: #666;">Livros de 2008 ou anteriores não são aceitos.</span>
+                        </div>
+                        <div class="form-group">
+                            <h5>Gênero *</h5>
+                            <select id="genero" required>
+                                <option value="">Selecione um gênero</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="width: 49%;">
+                        <h5>Qtd. de Exemplares *</h5>
+                        <input type="number" id="quantidade" placeholder="Ex: 10" min="1" required>
+                    </div>
+
+                    <div class="form-group" style="width: 100%; margin-top: 20px;">
+                        <h5 id="labelEtiquetas" style="display: none;">Identificação dos Exemplares *</h5>
+                        <div id="containerEtiquetas" class="form-row" style="display: flex; flex-wrap: wrap; gap: 15px;">
+
+                        </div>
+                        <h5 id="helperEtiquetas" style="display: none; color: #666;">Clique em "Gerar códigos automáticos" ou digite manualmente. Cole a etiqueta no livro para identificá-lo.</h5>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" id="btnCancelar">Cancelar</button>
+                        <button type="submit" class="btn-primary">Salvar Livro</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalGenero">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="header-text">
+                    <h2>Gerenciar Gêneros</h2>
+                    <p>Adicione ou remova gêneros literários</p>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="input-section">
+                    <h4>Adicionar Novo Gênero</h4>
+                    <div class="input-group-genero">
+                        <input type="text" id="nome-genero-input" placeholder="Nome do gênero">
+                        <button class="btn-add-inline" onclick="cadastrarNovoGenero()">+ Adicionar</button>
+                    </div>
+                </div>
+
+                <div class="list-section">
+                   <label>Gêneros Cadastrados <span id="contadorGeneros">(0)</span></label>
+                    <div id="noDataMessageModal" class="no-data">Nenhum Gênero registrado</div>
+                    <div id="listaGenerosContainer"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="close-btn-footer" id="closeModalGenero">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEtiquetas" class="modaletiqueta" style="display:none;">
+    <div class="modal-content-tags">
+        <div class="modal-header-tags">
+            <h2 id="modalEtiquetasH2">Etiquetas do Livro</h2>
+            <p id="modalEtiquetasTitulo">Nome do Livro</p>
+        </div>
+
+        <div id="modal-content-tags">
+            <p id="modalTotalEtiquetas" class="total-info">Total de etiquetas: 0</p>
+
+            <div id="modalEtiquetasGrid" class="tags-grid">
+                </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-fechar" onclick="document.getElementById('modalEtiquetas').style.display='none'">Fechar</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast-container" class="toast-container"></div>
+
+<div id="deleteModal" class="modal-overlay" onclick="fecharDeleteGenero(event)">
+    <div class="modal-card-sair">
+        <div class="modal-icone-sair">
+            <i class="bi bi-folder-x"></i>
+        </div>
+        <h3>Excluir gênero?</h3>
+        <p>Só é possível excluir gêneros sem livros vinculados.</p>
+        <div class="modal-usuario-card">
+            <i class="bi bi-folder2" style="color:#e53e3e; font-size:2rem"></i>
+            <div>
+                <strong id="nomeGeneroExcluir">—</strong>
+                <span>Esta ação não pode ser desfeita.</span>
+            </div>
+        </div>
+        <div class="modal-acoes">
+            <button class="btn-modal-cancelar" onclick="closeDeleteModal()">Cancelar</button>
+            <button class="btn-modal-sair" id="confirmDeleteBtn">
+                <i class="bi bi-trash3"></i> Excluir gênero
+            </button>
+        </div>
+    </div>
+</div>
+
+    <script src="../compartilhado/supabase.js"></script>
+    <script src="/Fronted sistema/compartilhado/filtro-generos.js"></script>
+    <script src="/Fronted sistema/cadastro de livro/cadastro.js"></script>
+
+    <div class="modal-overlay" id="modalEditarLivro" onclick="fecharEditarLivro(event)">
+        <div class="modal-edit-card">
+            <div class="modal-edit-header">
+                <div class="modal-edit-header-icone">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+                <div class="modal-edit-header-text">
+                    <h3>Editar Livro</h3>
+                    <span id="editIsbnLabel">—</span>
+                </div>
+                <button class="modal-edit-close" onclick="fecharEditarLivro()" type="button">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <form id="formEditarLivro">
+                <input type="hidden" id="editIsbn">
+                <div class="edit-form-grid">
+                    <div class="edit-field col-span-2">
+                        <label>Título *</label>
+                        <input type="text" id="editTitulo" required placeholder="Título do livro">
+                    </div>
+                    <div class="edit-field">
+                        <label>Autor *</label>
+                        <input type="text" id="editAutor" required placeholder="Nome do autor">
+                    </div>
+                    <div class="edit-field">
+                        <label>Edição</label>
+                        <input type="text" id="editEdicao" placeholder="1ª Edição">
+                    </div>
+                    <div class="edit-field">
+                        <label>Ano</label>
+                        <input type="number" id="editAno" min="2009" placeholder="2024">
+                    </div>
+                    <div class="edit-field">
+                        <label>Gênero</label>
+                        <select id="editGenero">
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-acoes">
+                    <button type="button" class="btn-modal-cancelar" onclick="fecharEditarLivro()">Cancelar</button>
+                    <button type="submit" class="btn-modal-sair azul">
+                        <i class="bi bi-check2-circle"></i> Salvar alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalTrocarEtiqueta" onclick="fecharTrocarEtiqueta(event)" style="z-index:100000">
+        <div class="modal-edit-card">
+            <div class="modal-edit-header">
+                <div class="modal-edit-header-icone">
+                    <i class="bi bi-arrow-left-right"></i>
+                </div>
+                <div class="modal-edit-header-text">
+                    <h3>Trocar etiqueta RFID</h3>
+                    <span id="trocarEtiquetaLivro">—</span>
+                </div>
+                <button class="modal-edit-close" onclick="fecharTrocarEtiqueta()" type="button">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <form id="formTrocarEtiqueta" onsubmit="salvarTrocaEtiqueta(event)">
+                <p class="trocar-etiqueta-info">
+                    Use quando a etiqueta do exemplar for perdida ou danificada. O exemplar continua o mesmo:
+                    o código interno, os empréstimos e o histórico dele não mudam.
+                </p>
+                <div class="edit-form-grid">
+                    <div class="edit-field col-span-2">
+                        <label>Etiqueta atual</label>
+                        <input type="text" id="trocarEtiquetaAtual" readonly value="—" style="background:#f0f2f5">
+                    </div>
+                    <div class="edit-field col-span-2">
+                        <label>Nova etiqueta *</label>
+                        <input type="text" id="trocarEtiquetaNova" maxlength="20" autocomplete="off"
+                               placeholder="Aproxime a nova tag do leitor ou digite"
+                               oninput="this.value = this.value.replace(/\D/g, '')">
+                    </div>
+                </div>
+                <p id="trocarEtiquetaErro" class="trocar-etiqueta-erro" role="alert"></p>
+                <div class="modal-acoes">
+                    <button type="button" class="btn-modal-cancelar" onclick="fecharTrocarEtiqueta()">Cancelar</button>
+                    <button type="submit" class="btn-modal-sair azul" id="btnSalvarTrocaEtiqueta">
+                        <i class="bi bi-check2-circle"></i> Salvar nova etiqueta
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalSair" onclick="fecharModalSair(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair">
+                <i class="bi bi-door-open"></i>
+            </div>
+            <h3>Sair da conta?</h3>
+            <p>Você será desconectado e redirecionado para o login.</p>
+            <div class="modal-usuario-card">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong id="modalNome">—</strong>
+                    <span id="modalCargo">—</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalSair()">Cancelar</button>
+                <button class="btn-modal-sair" onclick="confirmarSaida()">
+                    <i class="bi bi-box-arrow-right"></i> Sair da conta
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/Fronted sistema/compartilhado/tema.js"></script>
+    <script src="/Fronted sistema/compartilhado/custom-select.js"></script>
+    <script src="/Fronted sistema/compartilhado/permissoes.js"></script>
+    <script src="/Fronted sistema/compartilhado/exemplares.js"></script>
+    <script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+    <script src="/Fronted sistema/compartilhado/layout.js"></script>
+    <script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+    <script src="/Fronted sistema/cadastro de livro/excluir-exemplar.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+servidor-whatsapp/node_modules
+servidor-whatsapp/dados
+servidor-whatsapp/iniciar-windows
+servidor-whatsapp/.wwebjs_auth
+servidor-whatsapp/.wwebjs_cache
+servidor-whatsapp/email/email-apps-script.gs
+TCC
+documentacao
+Dockerfile
+railway.toml
+img/Captura de tela*
+*.log

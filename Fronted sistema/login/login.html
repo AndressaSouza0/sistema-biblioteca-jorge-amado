@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Biblioteca JA">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+</head>
+<body>
+
+<div class="pagina">
+
+    <section class="painel" aria-label="Biblioteca Jorge Amado">
+
+        <div class="livros-bg" id="livros-bg" aria-hidden="true"></div>
+
+        <div class="marca">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <div class="painel-mensagem">
+            <span class="sobretitulo">Para quem cuida das histórias</span>
+            <h1>Um livro é um sonho que você segura nas mãos.</h1>
+            <p>Cuide do acervo, acompanhe empréstimos e doações e aproxime cada aluno da sua próxima leitura.</p>
+        </div>
+
+        <svg class="ilustracao" viewBox="0 0 560 240" role="img" aria-label="Ilustração de livros em uma estante">
+            <ellipse class="sombra" cx="280" cy="222" rx="250" ry="12"/>
+
+            <g class="peca p1"><rect x="40"  y="92" width="30" height="128" rx="4" fill="#8ab4f8"/><rect x="48" y="112" width="14" height="3" rx="1.5" fill="#2f5fb3" opacity=".55"/><rect x="48" y="198" width="14" height="3" rx="1.5" fill="#2f5fb3" opacity=".55"/></g>
+            <g class="peca p2"><rect x="74"  y="58" width="36" height="162" rx="4" fill="#f5c84c"/><rect x="83" y="80" width="18" height="3" rx="1.5" fill="#8a6412" opacity=".5"/><rect x="83" y="87" width="18" height="3" rx="1.5" fill="#8a6412" opacity=".5"/><rect x="83" y="198" width="18" height="3" rx="1.5" fill="#8a6412" opacity=".5"/></g>
+            <g class="peca p3"><rect x="114" y="104" width="26" height="116" rx="4" fill="#f29e7d"/><rect x="120" y="122" width="14" height="3" rx="1.5" fill="#9b4427" opacity=".5"/></g>
+            <g class="peca p4"><rect x="144" y="74" width="32" height="146" rx="4" fill="#eef2fb"/><rect x="152" y="94" width="16" height="3" rx="1.5" fill="#5b7fc0" opacity=".6"/><rect x="152" y="198" width="16" height="3" rx="1.5" fill="#5b7fc0" opacity=".6"/></g>
+
+            <g class="peca p5">
+                <path d="M196 214 L196 108 Q240 92 286 112 L286 222 Q240 202 196 214 Z" fill="#5b8def"/>
+                <path d="M376 214 L376 108 Q332 92 286 112 L286 222 Q332 202 376 214 Z" fill="#4a7ad8"/>
+                <path d="M202 206 L202 104 Q244 88 286 108 L286 214 Q244 196 202 206 Z" fill="#fbf8ef"/>
+                <path d="M370 206 L370 104 Q328 88 286 108 L286 214 Q328 196 370 206 Z" fill="#f3efe2"/>
+                <g stroke="#9db7e6" stroke-width="3" stroke-linecap="round" fill="none">
+                    <path d="M218 128 Q246 120 272 132"/><path d="M218 146 Q246 138 272 150"/><path d="M218 164 Q246 156 272 168"/><path d="M218 182 Q240 176 258 184"/>
+                    <path d="M300 132 Q326 120 354 128"/><path d="M300 150 Q326 138 354 146"/><path d="M300 168 Q326 156 354 164"/>
+                </g>
+                <line x1="286" y1="108" x2="286" y2="214" stroke="#c9d6ef" stroke-width="2"/>
+            </g>
+
+            <path class="brilho" d="M290 18 Q293 40 314 44 Q293 48 290 70 Q287 48 266 44 Q287 40 290 18 Z" fill="#f5c84c"/>
+            <circle class="brilho b2" cx="338" cy="66" r="4" fill="#f5c84c"/>
+            <circle class="brilho b3" cx="244" cy="74" r="3" fill="#f5c84c"/>
+
+            <g class="peca p6"><rect x="400" y="84" width="32" height="138" rx="4" fill="#a8d5ba" transform="rotate(12 416 222)"/><rect x="415" y="104" width="16" height="3" rx="1.5" fill="#2f6b4a" opacity=".5" transform="rotate(12 416 222)"/></g>
+            <g class="peca p7"><rect x="446" y="196" width="92" height="24" rx="4" fill="#f29e7d"/><rect x="452" y="172" width="80" height="24" rx="4" fill="#eef2fb"/><rect x="462" y="190" width="40" height="3" rx="1.5" fill="#5b7fc0" opacity=".5"/></g>
+        </svg>
+    </section>
+
+    <section class="lado-form">
+        <div class="caixa-form">
+
+            <h2>Bem-vindo de volta.</h2>
+            <p class="subtitulo">Entre para continuar cuidando da Biblioteca Jorge Amado.</p>
+
+            <form id="form-login" class="formulario" onsubmit="fazerLogin(event)">
+
+                <div class="campo">
+                    <label for="l-email">E-mail</label>
+                    <div class="campo-caixa">
+                        <i class="bi bi-envelope"></i>
+                        <input type="email" id="l-email" required autocomplete="email" placeholder="seu.email@escola.com">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="l-senha">Senha</label>
+                    <div class="campo-caixa">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" id="l-senha" required autocomplete="current-password" placeholder="Digite sua senha">
+                        <button type="button" class="btn-olho" onclick="verSenha('l-senha', this)" title="Mostrar / ocultar senha">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="linha-opcoes">
+                    <label class="check-lembrar">
+                        <input type="checkbox" id="lembrar">
+                        <span class="caixinha" aria-hidden="true"><i class="bi bi-check"></i></span>
+                        Lembrar-me
+                    </label>
+                    <a href="#" class="link-esqueci" id="link-esqueci" onclick="esqueceuSenha(); return false">Esqueci a senha</a>
+                </div>
+
+                <button type="submit" class="btn-entrar" id="btn-login">
+                    <span class="btn-texto">Entrar na biblioteca</span>
+                    <i class="bi bi-arrow-right btn-icone"></i>
+                    <span class="btn-loading" style="display:none"><i class="bi bi-arrow-repeat girando"></i></span>
+                </button>
+
+                <div class="alerta" id="alerta-login" role="status"></div>
+            </form>
+
+            <div class="opcoes-rodape">
+                <button class="btn-tema-login" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                    <i class="bi bi-moon-fill" id="iconeTema"></i>
+                    <span class="nav-text">Modo Noturno</span>
+                </button>
+
+                <div class="controle-fonte" title="Tamanho do texto">
+                    <span class="a-menor" aria-hidden="true">A</span>
+                    <input type="range" id="sliderFonte" class="slider-fonte"
+                           min="90" max="130" step="5" value="100"
+                           aria-label="Tamanho do texto"
+                           oninput="setEscalaFonte(this.value)">
+                    <span class="a-maior" aria-hidden="true">A</span>
+                    <output id="valorFonte" for="sliderFonte">100%</output>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<script src="../compartilhado/supabase.js"></script>
+<script src="login.js"></script>
+<script src="/Fronted sistema/compartilhado/tema.js"></script>
+<script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+<script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Como usar o sistema - Biblioteca Jorge Amado</title>
+
+    <link rel="stylesheet" href="/Fronted sistema/cadastro de livro/cadastro.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/logout-modal.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/shared.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/visual.css">
+
+    <link rel="stylesheet" href="/Fronted sistema/ajuda/ajuda.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+    <script>(function(){try{var a=JSON.parse(sessionStorage.getItem('admin')||'{}');var c=(a.cargo||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()]/g,'').trim();if(c)document.documentElement.dataset.cargo=c;}catch(e){}})();
+</script>
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <button class="sidebar-toggle-corner" onclick="toggleSidebar()" title="Minimizar menu">
+            <i class="bi bi-chevron-left" id="menu-icon"></i>
+        </button>
+
+        <nav>
+            <span class="nav-secao">Menu</span>
+            <a href="/Fronted sistema/dashboard/dashboard.html" data-permissao="dashboard"><i class="bi bi-grid"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="/Fronted sistema/cadastro de livro/cadastro.html"><i class="bi bi-book"></i> <span class="nav-text">Livros</span></a>
+            <a href="/Fronted sistema/cadastro de doações/doações.html"><i class="bi bi-heart"></i> <span class="nav-text">Doações</span></a>
+            <a href="/Fronted sistema/cadastro de alunos/alunos.html"><i class="bi bi-person"></i> <span class="nav-text">Alunos</span></a>
+            <a href="/Fronted sistema/Empréstimo/emprestimo.html" data-permissao="emprestimo"><i class="bi bi-arrow-left-right"></i> <span class="nav-text">Empréstimo</span></a>
+            <a href="/Fronted sistema/chatbot/chatbot.html" data-permissao="whatsapp"><i class="bi bi-whatsapp"></i> <span class="nav-text">WhatsApp</span></a>
+            <a href="/Fronted sistema/historico/historico.html" data-permissao="historico"><i class="bi bi-clock-history"></i> <span class="nav-text">Histórico</span></a>
+            <a href="/Fronted sistema/usuarios/usuarios.html" data-permissao="cadastrar_usuarios"><i class="bi bi-people"></i> <span class="nav-text">Usuários</span></a>
+            <a href="/Fronted sistema/totem/totem.html" target="_blank" rel="noopener" class="nav-totem" title="Abre o totem de autoatendimento em outra aba"><i class="bi bi-display"></i> <span class="nav-text">Totem</span></a>
+        </nav>
+
+        <div class="sidebar-base">
+            <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                <i class="bi bi-moon-fill" id="iconeTema"></i>
+                <span class="nav-text">Modo Noturno</span>
+            </button>
+
+            <div class="controle-fonte" title="Tamanho do texto">
+                <span class="a-menor" aria-hidden="true">A</span>
+                <input type="range" id="sliderFonte" class="slider-fonte"
+                       min="90" max="130" step="5" value="100"
+                       aria-label="Tamanho do texto"
+                       oninput="setEscalaFonte(this.value)">
+                <span class="a-maior" aria-hidden="true">A</span>
+                <output id="valorFonte" for="sliderFonte">100%</output>
+            </div>
+
+            <button class="usuario-sidebar" id="usuarioSidebar" onclick="abrirModalSair()" title="Sair da conta">
+                <span class="avatar-usuario" id="sidebarInicial">?</span>
+                <span class="info-usuario">
+                    <span class="nome-usuario" id="sidebarNome">—</span>
+                    <span class="cargo-usuario" id="sidebarCargo"></span>
+                </span>
+                <i class="bi bi-box-arrow-right icone-sair"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <div class="barra-topo">
+            <button class="btn-mobile-menu" onclick="toggleMobileSidebar()" aria-label="Abrir menu"><i class="bi bi-list"></i></button>
+        </div>
+
+        <section class="ajuda-hero">
+            <div class="ajuda-hero-texto">
+                <span class="sobretitulo">Guia da biblioteca</span>
+                <h1>Como podemos ajudar?</h1>
+                <p>Passo a passo de cada tela do sistema. Pesquise uma palavra ou escolha um assunto abaixo.</p>
+
+                <div class="search-box ajuda-busca">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="searchInput" placeholder="Ex.: etiqueta, gênero, devolução..." aria-label="Pesquisar no guia">
+                </div>
+
+                <button class="btn-primeira-vez" onclick="abrirAtalhos()" data-permissao="editar_acervo,gerenciar_alunos,emprestimo">
+                    <i class="bi bi-signpost-split"></i> Primeira vez aqui? Veja por onde começar
+                </button>
+            </div>
+
+            <svg class="ilustracao" viewBox="0 0 560 240" aria-hidden="true">
+                <g class="peca p1"><rect x="40" y="92" width="30" height="128" rx="4" fill="#8ab4f8"/></g>
+                <g class="peca p2"><rect x="74" y="58" width="36" height="162" rx="4" fill="#f5c84c"/></g>
+                <g class="peca p3"><rect x="114" y="104" width="26" height="116" rx="4" fill="#f29e7d"/></g>
+                <g class="peca p4"><rect x="144" y="74" width="32" height="146" rx="4" fill="#eef2fb"/></g>
+                <g class="peca p5">
+                    <path d="M196 214 L196 108 Q240 92 286 112 L286 222 Q240 202 196 214 Z" fill="#5b8def"/>
+                    <path d="M376 214 L376 108 Q332 92 286 112 L286 222 Q332 202 376 214 Z" fill="#4a7ad8"/>
+                    <path d="M202 206 L202 104 Q244 88 286 108 L286 214 Q244 196 202 206 Z" fill="#fbf8ef"/>
+                    <path d="M370 206 L370 104 Q328 88 286 108 L286 214 Q328 196 370 206 Z" fill="#f3efe2"/>
+                    <g stroke="#9db7e6" stroke-width="3" stroke-linecap="round" fill="none"><path d="M218 128 Q246 120 272 132"/><path d="M218 146 Q246 138 272 150"/><path d="M218 164 Q246 156 272 168"/><path d="M300 132 Q326 120 354 128"/><path d="M300 150 Q326 138 354 146"/><path d="M300 168 Q326 156 354 164"/></g>
+                </g>
+                <path class="brilho" d="M290 18 Q293 40 314 44 Q293 48 290 70 Q287 48 266 44 Q287 40 290 18 Z" fill="#f5c84c"/>
+                <g class="peca p6"><rect x="400" y="84" width="32" height="138" rx="4" fill="#a8d5ba" transform="rotate(12 416 222)"/></g>
+                <g class="peca p7"><rect x="446" y="196" width="92" height="24" rx="4" fill="#f29e7d"/><rect x="452" y="172" width="80" height="24" rx="4" fill="#eef2fb"/></g>
+            </svg>
+        </section>
+
+        <div class="ajuda-atalhos" id="ajudaAtalhos">
+
+            <h2 class="ajuda-secao-titulo">O que você quer fazer?</h2>
+            <div class="tarefas-grid">
+                <button class="tarefa-card" data-permissao="emprestimo" onclick="abrirAssunto('item-emprestar')">
+                    <span class="tarefa-icone azul"><i class="bi bi-arrow-left-right"></i></span>
+                    <strong>Emprestar um livro</strong>
+                    <span>Aluno, etiqueta e pronto</span>
+                    <i class="bi bi-arrow-right tarefa-seta"></i>
+                </button>
+                <button class="tarefa-card" data-permissao="emprestimo" onclick="abrirAssunto('item-devolucao')">
+                    <span class="tarefa-icone menta"><i class="bi bi-box-arrow-in-left"></i></span>
+                    <strong>Registrar devolução</strong>
+                    <span>Quando o livro volta</span>
+                    <i class="bi bi-arrow-right tarefa-seta"></i>
+                </button>
+                <button class="tarefa-card" data-permissao="editar_acervo" onclick="abrirAssunto('item-cadastrar-livro')">
+                    <span class="tarefa-icone dourado"><i class="bi bi-journal-plus"></i></span>
+                    <strong>Cadastrar um livro</strong>
+                    <span>Dados, gênero e exemplares</span>
+                    <i class="bi bi-arrow-right tarefa-seta"></i>
+                </button>
+            </div>
+
+            <h2 class="ajuda-secao-titulo">Ou escolha uma tela</h2>
+            <div class="telas-grid">
+                <button class="tela-card" data-alvo="inicio"><i class="bi bi-compass"></i><span><strong>Primeiros passos</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="livros"><i class="bi bi-book"></i><span><strong>Livros</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="alunos"><i class="bi bi-person"></i><span><strong>Alunos</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="doacoes"><i class="bi bi-heart"></i><span><strong>Doações</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="emprestimo"><i class="bi bi-arrow-left-right"></i><span><strong>Empréstimo</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="whatsapp"><i class="bi bi-whatsapp"></i><span><strong>WhatsApp</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="admin"><i class="bi bi-gear"></i><span><strong>Administração</strong><small></small></span></button>
+                <button class="tela-card" data-alvo="dicas"><i class="bi bi-lightbulb"></i><span><strong>Dicas</strong><small></small></span></button>
+            </div>
+
+            <h2 class="ajuda-secao-titulo">Todas as dúvidas</h2>
+        </div>
+
+        <div id="listaAjuda">
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="inicio">
+                <h3><i class="bi bi-compass"></i> Primeiros passos</h3>
+
+                <details class="ajuda-item" open>
+                    <summary>Como o sistema está organizado</summary>
+                    <p>Todas as telas ficam no menu à esquerda. Clique no nome da tela para abrir. A tela em que você está aparece destacada no menu.</p>
+                    <ul>
+                        <li data-permissao="dashboard"><strong>Dashboard:</strong> resumo da biblioteca.</li>
+                        <li><strong>Livros:</strong> acervo, exemplares e etiquetas.</li>
+                        <li data-permissao="doacoes"><strong>Doações:</strong> registro de livros doados.</li>
+                        <li data-permissao="alunos"><strong>Alunos:</strong> cadastro dos leitores.</li>
+                        <li data-permissao="emprestimo"><strong>Empréstimo:</strong> retirada e devolução.</li>
+                        <li data-permissao="whatsapp"><strong>WhatsApp:</strong> mensagens automáticas para os alunos.</li>
+                        <li data-permissao="historico"><strong>Histórico:</strong> registro das ações feitas no sistema.</li>
+                        <li data-permissao="cadastrar_usuarios"><strong>Usuários:</strong> quem pode entrar no sistema.</li>
+                        <li><strong>Totem:</strong> tela de autoatendimento para os alunos.</li>
+                    </ul>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Você só vê as telas que o seu cargo permite. Se uma tela não aparece no menu, peça acesso a quem administra o sistema.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como entrar e sair da conta</summary>
+                    <ol>
+                        <li>Abra o endereço do sistema e digite seu usuário e senha na tela de login.</li>
+                        <li>Se esqueceu a senha, digite seu e-mail no campo de e-mail da tela de login e clique em <strong>Esqueci a senha</strong>. Um link para criar uma nova senha chega no seu e-mail (confira também o spam).</li>
+                        <li>Para sair, clique no seu nome no canto inferior do menu e confirme em <strong>Sair da conta</strong>.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Ao usar um computador compartilhado, sempre saia da conta no final.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como minimizar o menu</summary>
+                    <p>Clique na seta no canto do menu lateral para deixá-lo estreito e ganhar espaço na tela. Clique de novo para abrir. No celular, use o botão com três linhas, no topo da página.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="livros">
+                <h3><i class="bi bi-book"></i> Livros</h3>
+
+                <details class="ajuda-item" id="item-cadastrar-livro" data-permissao="editar_acervo">
+                    <summary>Como cadastrar um livro</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>Livros</strong> e depois em <strong>Cadastrar Livro</strong>.</li>
+                        <li>Preencha o ISBN, o nome, o autor e a edição. Os campos com * são obrigatórios.</li>
+                        <li>Informe o ano de edição. O sistema só aceita livros de 2009 em diante.</li>
+                        <li>Escolha o gênero na lista. Se o gênero não existir, cadastre antes em <strong>Gerenciar Gêneros</strong>.</li>
+                        <li>Digite a quantidade de exemplares. Aparece um bloco para cada exemplar.</li>
+                        <li>Clique em <strong>Salvar Livro</strong>.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> O ISBN é formatado sozinho enquanto você digita. Se já existir um livro com o mesmo ISBN, o sistema avisa e não salva.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Exemplares, código interno e tag RFID</summary>
+                    <p>Cada cópia física do livro é um <strong>exemplar</strong> e tem dois identificadores:</p>
+                    <ul>
+                        <li><strong>Código interno:</strong> gerado automaticamente no formato LIV-0001. Não precisa digitar.</li>
+                        <li><strong>Tag RFID:</strong> aproxime a etiqueta do leitor com o cursor no campo, ou digite o número. Só aceita números.</li>
+                    </ul>
+                    <p>Depois de salvar, cole a etiqueta no livro para identificá-lo.</p>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Uma tag RFID não pode ser usada em dois exemplares. Se isso acontecer, o sistema mostra em qual livro ela já está.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como pesquisar e filtrar livros</summary>
+                    <ul>
+                        <li>Use a caixa de busca para procurar por nome, autor ou gênero. Acentos não atrapalham.</li>
+                        <li>Use as abas de gênero acima da lista para ver só um gênero. O número ao lado da aba mostra quantos livros existem nele.</li>
+                    </ul>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como ler a coluna "Disponível"</summary>
+                    <p>O formato <strong>2/5</strong> significa que há 2 exemplares disponíveis de um total de 5. Quando todos estão emprestados, a linha do livro fica acinzentada.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como ver as etiquetas de um livro</summary>
+                    <p>Na linha do livro, clique no botão com o ícone de etiqueta. Abre uma janela com todos os exemplares, o código interno, a tag RFID e se cada um está disponível ou emprestado.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Como trocar uma etiqueta perdida ou danificada</summary>
+                    <ol>
+                        <li>Abra as etiquetas do livro.</li>
+                        <li>No exemplar com problema, clique em <strong>Trocar etiqueta</strong>.</li>
+                        <li>Aproxime a nova tag do leitor, ou digite o número dela.</li>
+                        <li>Clique em <strong>Salvar nova etiqueta</strong>.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> O exemplar continua o mesmo: o código interno, os empréstimos e o histórico não mudam. Só a tag é trocada.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Como excluir um exemplar (livro perdido)</summary>
+                    <p>Use quando um aluno perde um livro e aquele exemplar sai do acervo. O livro continua cadastrado, mas com um exemplar a menos.</p>
+                    <ol>
+                        <li>Na linha do livro, clique no botão com o ícone de etiqueta.</li>
+                        <li>No exemplar perdido, clique em <strong>Excluir exemplar</strong>.</li>
+                        <li>Escolha o motivo: perdido pelo aluno, danificado ou outro.</li>
+                        <li>Se o exemplar estiver emprestado, marque a confirmação "Entendo e quero excluir mesmo assim".</li>
+                        <li>Clique em <strong>Excluir exemplar</strong> para confirmar.</li>
+                    </ol>
+                    <p>O total de exemplares do livro diminui em 1, e os outros exemplares mantêm seus códigos. A exclusão fica registrada no Histórico, com o motivo escolhido.</p>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Se o aluno trouxer outro livro para doar, cadastre o novo exemplar na tela de <strong>Doações</strong>.</p>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Se só a etiqueta se perdeu e o livro continua na biblioteca, use <strong>Trocar etiqueta</strong>, não exclua o exemplar.</p>
+                    <p class="ajuda-dica"><i class="bi bi-exclamation-triangle"></i> A exclusão é permanente. Em exemplares emprestados, os empréstimos ligados a ele podem ser apagados junto. Se for o único exemplar do livro, o sistema bloqueia: use a lixeira do livro na lista.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Como editar os dados de um livro</summary>
+                    <ol>
+                        <li>Na linha do livro, clique no ícone de lápis.</li>
+                        <li>Altere título, autor, edição, ano ou gênero.</li>
+                        <li>Clique em <strong>Salvar alterações</strong>.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> O ISBN não pode ser alterado. Se ele foi digitado errado, exclua o livro e cadastre de novo.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Como excluir um livro</summary>
+                    <ol>
+                        <li>Na linha do livro, clique no ícone de lixeira.</li>
+                        <li>Confira o nome e o ISBN na janela e clique em <strong>Excluir livro</strong>.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-exclamation-triangle"></i> A exclusão é permanente e apaga todos os exemplares. O sistema não deixa excluir um livro que está emprestado.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="editar_acervo">
+                    <summary>Como gerenciar os gêneros</summary>
+                    <ol>
+                        <li>Clique em <strong>Gerenciar Gêneros</strong>, no topo da tela de livros.</li>
+                        <li>Para criar, digite o nome e clique em <strong>+ Adicionar</strong>.</li>
+                        <li>Para remover, clique na lixeira ao lado do gênero e confirme.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Só é possível excluir gêneros que não têm livros. Mude os livros para outro gênero antes.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Os botões de cadastrar, editar e excluir não aparecem</summary>
+                    <p>Essas ações dependem da permissão <strong>editar acervo</strong>. Quem não tem essa permissão só consulta a lista. Peça a quem administra os usuários para liberar.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="alunos">
+                <h3><i class="bi bi-person"></i> Alunos</h3>
+
+                <details class="ajuda-item">
+                    <summary>Como cadastrar um aluno</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>Alunos</strong>.</li>
+                        <li>Clique no botão de cadastrar e preencha os dados pedidos.</li>
+                        <li>Informe o telefone com DDD. Ele é usado para os avisos por WhatsApp.</li>
+                        <li>Salve.</li>
+                    </ol>
+                </details>
+
+                <details class="ajuda-item" data-permissao="gerenciar_alunos">
+                    <summary>Como editar ou excluir um aluno</summary>
+                    <p>Na lista de alunos, use o ícone de lápis para corrigir dados e a lixeira para remover. Confira os dados na janela de confirmação antes de excluir.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="doacoes">
+                <h3><i class="bi bi-heart"></i> Doações</h3>
+
+                <details class="ajuda-item">
+                    <summary>Como registrar uma doação</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>Doações</strong>.</li>
+                        <li>Clique no botão de nova doação e informe quem doou e o que foi doado.</li>
+                        <li>Salve o registro.</li>
+                        <li>Se o livro vai entrar no acervo, cadastre-o também na tela de <strong>Livros</strong>.</li>
+                    </ol>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="emprestimo" data-permissao="emprestimo">
+                <h3><i class="bi bi-arrow-left-right"></i> Empréstimo</h3>
+
+                <details class="ajuda-item" id="item-emprestar">
+                    <summary>Como emprestar um livro</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>Empréstimo</strong>.</li>
+                        <li>Selecione o aluno.</li>
+                        <li>Aproxime a etiqueta do livro do leitor RFID, ou digite o código do exemplar.</li>
+                        <li>Confirme o empréstimo. O exemplar passa a aparecer como <strong>Emprestado</strong>.</li>
+                    </ol>
+                </details>
+
+                <details class="ajuda-item" id="item-devolucao">
+                    <summary>Como registrar uma devolução</summary>
+                    <ol>
+                        <li>Na tela de <strong>Empréstimo</strong>, encontre o empréstimo em aberto.</li>
+                        <li>Registre a devolução.</li>
+                        <li>O exemplar volta a ficar <strong>Disponível</strong> na tela de livros.</li>
+                    </ol>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>O que fazer com livros atrasados</summary>
+                    <p>Confira os empréstimos em aberto na tela de <strong>Empréstimo</strong>. Se o WhatsApp estiver configurado, o aluno recebe os avisos automaticamente.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="whatsapp" data-permissao="whatsapp">
+                <h3><i class="bi bi-whatsapp"></i> WhatsApp</h3>
+
+                <details class="ajuda-item">
+                    <summary>Para que serve</summary>
+                    <p>O sistema envia mensagens aos alunos, como avisos de empréstimo e de devolução. Também responde a perguntas simples pelo chatbot.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Como conectar o WhatsApp</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>WhatsApp</strong>.</li>
+                        <li>Se aparecer um QR Code, abra o WhatsApp do celular da biblioteca.</li>
+                        <li>Vá em aparelhos conectados e leia o QR Code da tela.</li>
+                        <li>Aguarde a mensagem de conectado.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Mantenha o celular com internet. Se a conexão cair, repita o processo.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="admin">
+                <h3><i class="bi bi-gear"></i> Administração</h3>
+
+                <details class="ajuda-item" data-permissao="historico">
+                    <summary>Histórico: quem fez o quê</summary>
+                    <p>A tela de <strong>Histórico</strong> lista as ações feitas no sistema, como cadastro de livros e troca de etiquetas, com a descrição do que mudou. Use para conferir erros ou fazer auditoria.</p>
+                </details>
+
+                <details class="ajuda-item" data-permissao="cadastrar_usuarios">
+                    <summary>Usuários e permissões</summary>
+                    <ol>
+                        <li>No menu, clique em <strong>Usuários</strong>.</li>
+                        <li>Cadastre a pessoa e escolha o cargo dela.</li>
+                        <li>O cargo define quais telas e ações ela pode usar.</li>
+                    </ol>
+                    <p class="ajuda-dica"><i class="bi bi-info-circle"></i> Dê a cada pessoa só o acesso de que ela precisa.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Totem de autoatendimento</summary>
+                    <p>O item <strong>Totem</strong> do menu abre em outra aba a tela feita para o aluno usar sozinho. Deixe essa aba aberta no computador ou tablet que fica na biblioteca.</p>
+                </details>
+            </article>
+
+            <article class="card-cadastro-integrado ajuda-card" data-cat="dicas">
+                <h3><i class="bi bi-lightbulb"></i> Dicas</h3>
+
+                <details class="ajuda-item">
+                    <summary>Modo noturno</summary>
+                    <p>Clique em <strong>Modo Noturno</strong> no menu lateral para escurecer a tela. O sistema lembra da sua escolha.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Aumentar o tamanho do texto</summary>
+                    <p>No menu lateral, logo abaixo de <strong>Modo noturno</strong>, arraste a barrinha entre o <strong>A</strong> pequeno e o <strong>A</strong> grande, como um controle de volume. A porcentagem ao lado mostra o tamanho escolhido, e ele fica salvo para as próximas vezes.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Usar no celular ou tablet</summary>
+                    <p>O sistema se ajusta à tela. No celular, abra o menu pelo botão de três linhas. Também é possível adicionar o site à tela inicial do aparelho, para abrir como um aplicativo.</p>
+                </details>
+
+                <details class="ajuda-item">
+                    <summary>Mensagens de sucesso e de erro</summary>
+                    <p>No canto inferior direito aparecem avisos verdes (deu certo) e vermelhos (algo falhou). Leia a mensagem em vermelho: ela diz o que corrigir.</p>
+                </details>
+            </article>
+
+        </div>
+
+        <div id="noDataMessage" class="no-data" style="display:none;">Nenhum assunto encontrado</div>
+
+        <section class="ajuda-contato">
+            <span class="tarefa-icone azul"><i class="bi bi-chat-heart"></i></span>
+            <div>
+                <strong>Ainda com dúvida?</strong>
+                <p>Fale com quem administra o sistema na escola. Conte em qual tela você estava e o que apareceu na mensagem; isso ajuda a resolver mais rápido.</p>
+            </div>
+            <button class="btn-voltar-topo" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+                <i class="bi bi-arrow-up"></i> Voltar ao início
+            </button>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="modalAtalhos" onclick="fecharAtalhos(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair azul">
+                <i class="bi bi-signpost-split"></i>
+            </div>
+            <h3>Por onde começar?</h3>
+            <p>Siga esta ordem na primeira vez que usar a biblioteca:</p>
+            <ol class="ajuda-ordem">
+                <li data-permissao="editar_acervo">Cadastre os <strong>gêneros</strong> literários.</li>
+                <li data-permissao="editar_acervo">Cadastre os <strong>livros</strong> e as etiquetas dos exemplares.</li>
+                <li data-permissao="gerenciar_alunos">Cadastre os <strong>alunos</strong>.</li>
+                <li data-permissao="emprestimo">Registre os <strong>empréstimos</strong> e devoluções.</li>
+            </ol>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharAtalhos()">Fechar</button>
+                <button class="btn-modal-sair azul" onclick="irParaAba('livros')">
+                    <i class="bi bi-book"></i> Ver guia de livros
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalSair" onclick="fecharModalSair(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair">
+                <i class="bi bi-door-open"></i>
+            </div>
+            <h3>Sair da conta?</h3>
+            <p>Você será desconectado e redirecionado para o login.</p>
+            <div class="modal-usuario-card">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong id="modalNome">—</strong>
+                    <span id="modalCargo">—</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalSair()">Cancelar</button>
+                <button class="btn-modal-sair" onclick="confirmarSaida()">
+                    <i class="bi bi-box-arrow-right"></i> Sair da conta
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/Fronted sistema/ajuda/ajuda.js"></script>
+    <script src="/Fronted sistema/compartilhado/tema.js"></script>
+    <script src="/Fronted sistema/compartilhado/permissoes.js"></script>
+    <script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+    <script src="/Fronted sistema/compartilhado/layout.js"></script>
+    <script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+</body>
+</html>

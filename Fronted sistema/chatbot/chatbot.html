@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#143a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png?v=2">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
+    <title>Sistema Bibliotecário Jorge Amado</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="/Fronted sistema/chatbot/chatbot.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/logout-modal.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/shared.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/pwa.css">
+    <link rel="stylesheet" href="/Fronted sistema/compartilhado/visual.css">
+    <script>(function(){var h=document.documentElement;if(localStorage.getItem('tema-preferido')==='noturno')h.classList.add('modo-noturno');var e=localStorage.getItem('escala-fonte');if(e){h.style.fontSize=e+'%';return;}var t=localStorage.getItem('tamanho-fonte');if(t==='grande')h.classList.add('fonte-grande');else if(t==='extra')h.classList.add('fonte-extra');})();
+</script>
+    <script>(function(){try{var a=JSON.parse(sessionStorage.getItem('admin')||'{}');var c=(a.cargo||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[()]/g,'').trim();if(c)document.documentElement.dataset.cargo=c;}catch(e){}})();
+</script>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <span class="marca-icone"><i class="bi bi-book-half"></i></span>
+            <span class="marca-texto">
+                <strong>Jorge Amado</strong>
+                <span>Biblioteca escolar</span>
+            </span>
+        </div>
+
+        <button class="sidebar-toggle-corner" onclick="toggleSidebar()" title="Minimizar menu">
+            <i class="bi bi-chevron-left" id="menu-icon"></i>
+        </button>
+
+        <nav>
+            <span class="nav-secao">Menu</span>
+            <a href="/Fronted sistema/dashboard/dashboard.html" data-permissao="dashboard"><i class="bi bi-grid"></i> <span class="nav-text">Dashboard</span></a>
+            <a href="/Fronted sistema/cadastro de livro/cadastro.html"><i class="bi bi-book"></i> <span class="nav-text">Livros</span></a>
+            <a href="/Fronted sistema/cadastro de doações/doações.html"><i class="bi bi-heart"></i> <span class="nav-text">Doações</span></a>
+            <a href="/Fronted sistema/cadastro de alunos/alunos.html"><i class="bi bi-person"></i> <span class="nav-text">Alunos</span></a>
+            <a href="/Fronted sistema/Empréstimo/emprestimo.html" data-permissao="emprestimo"><i class="bi bi-arrow-left-right"></i> <span class="nav-text">Empréstimo</span></a>
+            <a href="/Fronted sistema/chatbot/chatbot.html" class="active"><i class="bi bi-whatsapp"></i> <span class="nav-text">WhatsApp</span></a>
+            <a href="/Fronted sistema/historico/historico.html" data-permissao="historico"><i class="bi bi-clock-history"></i> <span class="nav-text">Histórico</span></a>
+            <a href="/Fronted sistema/usuarios/usuarios.html" data-permissao="cadastrar_usuarios"><i class="bi bi-people"></i> <span class="nav-text">Usuários</span></a>
+            <a href="/Fronted sistema/totem/totem.html" target="_blank" rel="noopener" class="nav-totem" title="Abre o totem de autoatendimento em outra aba"><i class="bi bi-display"></i> <span class="nav-text">Totem</span></a>
+        </nav>
+
+        <div class="sidebar-base">
+            <button class="btn-tema" id="btnTema" onclick="alternarTema()" title="Alternar modo noturno">
+                <i class="bi bi-moon-fill" id="iconeTema"></i>
+                <span class="nav-text">Modo Noturno</span>
+            </button>
+
+            <div class="controle-fonte" title="Tamanho do texto">
+                <span class="a-menor" aria-hidden="true">A</span>
+                <input type="range" id="sliderFonte" class="slider-fonte"
+                       min="90" max="130" step="5" value="100"
+                       aria-label="Tamanho do texto"
+                       oninput="setEscalaFonte(this.value)">
+                <span class="a-maior" aria-hidden="true">A</span>
+                <output id="valorFonte" for="sliderFonte">100%</output>
+            </div>
+
+            <button class="usuario-sidebar" id="usuarioSidebar" onclick="abrirModalSair()" title="Sair da conta">
+                <span class="avatar-usuario" id="sidebarInicial">?</span>
+                <span class="info-usuario">
+                    <span class="nome-usuario" id="sidebarNome">—</span>
+                    <span class="cargo-usuario" id="sidebarCargo"></span>
+                </span>
+                <i class="bi bi-box-arrow-right icone-sair"></i>
+            </button>
+        </div>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="btn-mobile-menu" onclick="toggleMobileSidebar()"><i class="bi bi-list"></i></button>
+                <div>
+                    <h1>Central de Mensagens</h1>
+                    <span>Envie notificações pelo WhatsApp para os alunos da biblioteca.</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div id="statusConexao" class="status-badge-whatsapp status-verificando">
+                    <span id="statusTexto">● Verificando...</span>
+                </div>
+                <button id="btnIniciarServidor" class="btn-iniciar-servidor" onclick="iniciarServidor()" style="display: none;">
+                    <i class="bi bi-play-circle"></i> Iniciar Servidor
+                </button>
+            </div>
+        </header>
+
+        <div id="areaQRCode" style="display: none;">
+            <div class="card-alerta-conexao">
+                <div class="alerta-header">
+                    <i class="bi bi-qr-code" style="font-size: 2.2rem; color: var(--whatsapp-green);"></i>
+                    <div>
+                        <h3>Conectar WhatsApp</h3>
+                        <p>Escaneie o QR Code abaixo com o WhatsApp do celular para ativar o envio de mensagens.</p>
+                    </div>
+                </div>
+
+                <div class="qr-container">
+
+                    <div id="qrCodeImg" class="qr-placeholder">
+                        <i class="bi bi-arrow-repeat spinning" style="font-size: 2rem;"></i>
+                        <span>Carregando QR Code...</span>
+                    </div>
+
+                    <div class="qr-instrucoes">
+                        <p>Como conectar:</p>
+                        <ol>
+                            <li>Abra o <strong>WhatsApp</strong> no celular.</li>
+                            <li>Toque nos três pontos (⋮) e vá em <strong>Dispositivos conectados</strong>.</li>
+                            <li>Toque em <strong>Conectar um dispositivo</strong>.</li>
+                            <li>Aponte a câmera para o QR Code ao lado.</li>
+                            <li>Aguarde a confirmação na tela.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+                    <button class="btn-atualizar-qr" onclick="carregarQRCode()">
+                        <i class="bi bi-arrow-clockwise"></i> Atualizar QR Code
+                    </button>
+                    <button class="btn-atualizar-qr" id="btnResetarSessao" onclick="resetarSessao()"
+                            style="background:transparent;border:1.5px solid #e53935;color:#e53935;"
+                            title="Use quando o QR Code não aparecer após vários minutos">
+                        <i class="bi bi-trash3"></i> Resetar Sessão
+                    </button>
+                </div>
+                <div id="msgResetSessao" style="display:none;margin-top:0.5rem;font-size:0.85rem;color:#e53935;text-align:center;"></div>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs-list">
+                <button class="tab-item active" data-tab="enviar" onclick="mudarAba(this)">
+                    <i class="bi bi-send"></i> Enviar Mensagem
+                </button>
+                <button class="tab-item" data-tab="historico" onclick="mudarAba(this)">
+                    <i class="bi bi-clock-history"></i> Histórico de Envios
+                </button>
+            </div>
+        </div>
+
+        <div id="aba-enviar" class="tab-content">
+            <div class="card-form-mensagem">
+                <div class="card-form-header">
+                    <h2>Enviar mensagem para um aluno</h2>
+                    <p>Escolha o aluno, selecione o tipo de mensagem e envie.</p>
+                </div>
+
+                <form id="formEnviarMensagem">
+
+                    <div class="form-group">
+                        <h5>1. Aluno</h5>
+
+                        <div class="filtros-aluno">
+                            <select id="filtroInstituicao">
+                                <option value="">Todas as instituições</option>
+                            </select>
+                            <select id="filtroTurma">
+                                <option value="">Todas as turmas</option>
+                            </select>
+                        </div>
+
+                        <select id="selectAluno" required>
+                            <option value="">Selecione um aluno...</option>
+                        </select>
+
+                        <span id="numeroAlunoPreview" class="numero-preview" style="display: none;"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <h5>2. Tipo de Mensagem</h5>
+
+                        <div class="template-grid" id="templateGrid"></div>
+                    </div>
+
+                    <div class="form-group" id="grupoMensagemCustom" style="display: none;">
+                        <h5>3. Escreva sua mensagem</h5>
+                        <textarea
+                            id="mensagemCustom"
+                            placeholder="Digite a mensagem que será enviada ao aluno..."
+                        ></textarea>
+                        <span class="helper-text">
+                            Use *asteriscos* para deixar o texto em <strong>negrito</strong> no WhatsApp.
+                        </span>
+                    </div>
+
+                    <div class="preview-mensagem" id="previewMensagem" style="display: none;">
+                        <div class="preview-header">
+                            <i class="bi bi-eye"></i> Prévia — como o aluno vai receber
+                        </div>
+                        <div class="preview-corpo" id="previewCorpo"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="limparFormulario()">
+                            Limpar
+                        </button>
+                        <button type="submit" class="btn-whatsapp" id="btnEnviar">
+                            <i class="bi bi-whatsapp"></i> Enviar pelo WhatsApp
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div id="aba-historico" class="tab-content" style="display: none;">
+            <div class="table-container">
+                <table class="mensagens-table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Número</th>
+                            <th>Tipo de Mensagem</th>
+                            <th>Data / Hora</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historicoTableBody"></tbody>
+                </table>
+                <div id="semHistorico" class="no-data" style="display: none;">
+                    Nenhuma mensagem enviada ainda.
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="modalConfiguracoes" class="modal-overlay" style="display: none;">
+        <div class="modal-config-card">
+
+            <div class="modal-config-header">
+                <div>
+                    <h2>Servidor WhatsApp Local</h2>
+                    <p>Como iniciar o servidor para conectar o WhatsApp.</p>
+                </div>
+                <button class="btn-fechar-modal" onclick="fecharConfiguracoes()">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="modal-config-body">
+
+                <div class="info-box">
+                    <i class="bi bi-info-circle-fill"></i>
+                    <div>
+                        <strong>Como funciona?</strong>
+                        <p>
+                            Clique em <strong>"Iniciar Servidor"</strong> no cabeçalho.
+                            O servidor será iniciado e a página redirecionada automaticamente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-box" style="background:#fefce8;border-color:#fef08a;color:#854d0e;">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <div>
+                        <strong>Primeira vez?</strong>
+                        <p>
+                            Execute <strong>iniciar.bat</strong> na pasta <strong>servidor-whatsapp/iniciar-windows</strong>
+                            uma única vez para registrar o sistema. Depois disso, o botão do navegador funciona.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h5>Servidor rodando em</h5>
+                    <input
+                        type="text"
+                        value="http://127.0.0.1:3000"
+                        readonly
+                        style="background:#f3f4f6;color:var(--text-gray);cursor:default;"
+                    >
+                    <span class="helper-text">
+                        Endereço automático — não é necessário configurar nada.
+                    </span>
+                </div>
+
+                <div id="statusServidorModal"
+                     style="padding:14px 16px;border-radius:10px;font-size:0.88rem;
+                            font-weight:600;text-align:center;background:#f3f4f6;color:var(--text-gray);">
+                    Clique em "Testar Conexão" para verificar o servidor.
+                </div>
+
+            </div>
+
+            <div class="modal-config-footer">
+                <button class="btn-cancel" onclick="fecharConfiguracoes()">Fechar</button>
+                <button class="btn-iniciar-servidor" id="btnIniciarModal" onclick="iniciarServidor()">
+                    <i class="bi bi-play-circle"></i> Iniciar Servidor
+                </button>
+                <button class="btn-primary" onclick="testarConexaoServidor()">
+                    <i class="bi bi-arrow-repeat"></i> Testar Conexão
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="modal-overlay" id="modalConectando" style="display:none;">
+        <div class="modal-conectando-card">
+            <div class="conectando-icone">
+                <i class="bi bi-whatsapp"></i>
+            </div>
+            <h3>Sincronizando WhatsApp</h3>
+            <p>QR Code lido com sucesso! Aguarde enquanto o WhatsApp conecta ao sistema...</p>
+            <div class="conectando-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <script src="../compartilhado/supabase.js"></script>
+    <script src="/Fronted sistema/chatbot/conexao-api.js"></script>
+    <script src="/Fronted sistema/chatbot/chatbot.js"></script>
+
+    <div class="modal-overlay" id="modalIniciarServidor" onclick="fecharModalServidor(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair verde">
+                <i class="bi bi-hdd-rack"></i>
+            </div>
+            <h3>Iniciar Servidor?</h3>
+            <p>O servidor WhatsApp será iniciado no seu computador para permitir o envio de mensagens.</p>
+            <div class="modal-usuario-card" style="justify-content:center; text-align:center;">
+                <i class="bi bi-whatsapp" style="color:#25D366; font-size:1.6rem;"></i>
+                <div>
+                    <strong>Servidor WhatsApp Local</strong>
+                    <span>http://localhost:3000</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalServidor()">Cancelar</button>
+                <button class="btn-modal-sair verde" id="btnConfirmarIniciar" onclick="confirmarIniciarServidor()">
+                    <i class="bi bi-play-fill"></i> Iniciar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalSair" onclick="fecharModalSair(event)">
+        <div class="modal-card-sair">
+            <div class="modal-icone-sair">
+                <i class="bi bi-door-open"></i>
+            </div>
+            <h3>Sair da conta?</h3>
+            <p>Você será desconectado e redirecionado para o login.</p>
+            <div class="modal-usuario-card">
+                <i class="bi bi-person-circle"></i>
+                <div>
+                    <strong id="modalNome">—</strong>
+                    <span id="modalCargo">—</span>
+                </div>
+            </div>
+            <div class="modal-acoes">
+                <button class="btn-modal-cancelar" onclick="fecharModalSair()">Cancelar</button>
+                <button class="btn-modal-sair" onclick="confirmarSaida()">
+                    <i class="bi bi-box-arrow-right"></i> Sair da conta
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="/Fronted sistema/compartilhado/tema.js"></script>
+    <script src="/Fronted sistema/compartilhado/custom-select.js"></script>
+    <script src="/Fronted sistema/compartilhado/permissoes.js"></script>
+    <script src="/Fronted sistema/compartilhado/acessibilidade.js"></script>
+    <script src="/Fronted sistema/compartilhado/layout.js"></script>
+    <script src="/Fronted sistema/compartilhado/pwa-register.js"></script>
+    <script src="/Fronted sistema/chatbot/ocultar-numero.js"></script>
+</body>
+</html>
