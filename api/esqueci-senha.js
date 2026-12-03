@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
         return res.status(503).json({ sucesso: false, erro: 'Recuperação de senha indisponível. Procure o administrador do sistema.' });
     }
     try {
-        const servico = clienteCom(process.env.SUPABASE_SERVICE_KEY);
+        const servico = clienteCom(process.env.SUPABASE_SERVICE_KEY.trim());
         const { data: token, error } = await servico.rpc('criar_link_esqueci_senha', { p_email: emailDigitado });
         if (error) throw error;
         if (token) await email.enviarLinkRedefinicao(token, origem(req));

@@ -1,7 +1,7 @@
 const { supabase } = require('../banco');
 
-const SCRIPT_URL = process.env.EMAIL_SCRIPT_URL;
-const TOKEN      = process.env.EMAIL_TOKEN;
+const SCRIPT_URL = (process.env.EMAIL_SCRIPT_URL || '').trim();
+const TOKEN      = (process.env.EMAIL_TOKEN || '').trim();
 
 function emailConfigurado() {
     return Boolean(SCRIPT_URL && TOKEN);
