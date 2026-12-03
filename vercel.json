@@ -1,13 +1,30 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": false,
   "redirects": [
-    { "source": "/", "destination": "/Fronted%20sistema/login/login.html", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/Fronted%20sistema/login/login.html",
+      "permanent": false
+    }
   ],
   "headers": [
     {
-      "source": "/(service-worker\.js|Fronted%20sistema/totem/sw-totem\.js)",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/Fronted%20sistema/totem/sw-totem.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }
